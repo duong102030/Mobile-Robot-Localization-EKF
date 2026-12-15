@@ -1,5 +1,12 @@
 # Localization Architecture
 
+## Reading order
+
+1. [Derive sensor readings from the robot path](simulation_design.md).
+2. [Follow one filter step with numbers](worked_example.md).
+3. [Derive the motion, gain and covariance equations](ekf_design.md).
+4. [Check the simulation against the test plan](test_plan.md).
+
 ## Data flow
 
 ```mermaid
