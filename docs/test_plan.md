@@ -17,7 +17,10 @@ environment. The algorithm package has a 90% minimum line coverage target.
 
 ## Paired experiment
 
-Run `python benchmark.py` for seeds 0 through 29. For each run, compute
+Run `python -m robot_localization --seed N` for each integer N from 0 through
+29. For each seed, use the default settings, `--no-beacon` and `--no-gyro`
+in separate runs. Use distinct `--out` directories to retain each run.
+Record odometry once per seed. Each run reports
 the root mean square error (RMSE) over all recorded position distances,
 including the initial zero. Average the 30 per-run values. Sensor draws
 are paired across configurations within each seed.
@@ -36,6 +39,14 @@ on a physical robot.
 ## Rendering check
 
 Generate the animation with `python -m robot_localization --gif`.
-Inspect the image for distinct paths, the ellipse detail and error plot.
-Check the animation for a complete loop and heading alignment.
+Inspect the report for distinct paths, ellipse detail and position error.
+The live view and animation use the same frame callback. Confirm that the
+position error (cm) and absolute wrapped heading error (degrees) advance
+with the robot. Both charts must reset when playback repeats.
+
+The default animation targets 4× speed at 10 frames/s. It includes the
+initial and final poses (151 frames for 60 s). For other durations, the
+number of intervals is rounded and each frame uses the nearest recorded
+sample. Automated tests check the endpoint, unit conversions, the ±180°
+boundary, and export of a short animation.
 Interactive playback requires a graphical display.

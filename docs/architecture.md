@@ -49,6 +49,5 @@ covariance without modifying its inputs. Neither the reference command nor the
 ground truth trajectory is passed to the strategy. Only the known starting
 pose is shared. Missing observations are represented by Python `None`.
 
-The root [localization.py](../localization.py) preserves the original
-script-level functions and constants for repository users. Use the package
-for new work. Project conventions are defined in [AGENTS.md](../AGENTS.md).
+Import `simulate` directly from `robot_localization.simulation`.
+Project conventions are defined in [AGENTS.md](../AGENTS.md).

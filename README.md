@@ -26,10 +26,14 @@ python -m robot_localization --gif
 python -m robot_localization --seed 8 --slip 0.10 --out results/slip10
 python -m robot_localization --no-beacon --out results/gyro
 python -m robot_localization --no-gyro --out results/beacon
-python benchmark.py
 ```
 
 Use `--live` with an interactive Matplotlib backend and a display.
+The live view and GIF show ground truth as a thick near-black line,
+odometry as orange dashes and EKF as a green dash-dot line. The two
+charts track position error (cm) and absolute wrapped heading error
+(degrees) against ground truth. Dots mark the current sample.
+
 The original `python main.py` command still defaults to `outputs/`.
 The package entry point defaults to `results/`. Use a separate directory
 per experiment because existing files with matching names are replaced.
@@ -78,7 +82,7 @@ python -m pytest -q --cov=robot_localization.algorithms --cov-report=term-missin
 - [Architecture and interfaces](docs/architecture.md)
 - [Simulation and sensor assumptions](docs/simulation_design.md)
 - [EKF equations and uncertainty](docs/ekf_design.md)
-- [Test plan and benchmark](docs/test_plan.md)
+- [Test plan](docs/test_plan.md)
 - [Engineering rules](AGENTS.md)
 
 ## License
