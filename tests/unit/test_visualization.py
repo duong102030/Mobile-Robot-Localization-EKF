@@ -1,5 +1,8 @@
 """Check trajectory visibility and synchronized error playback."""
 
+import os
+from pathlib import Path
+
 import numpy as np
 import pytest
 from matplotlib.figure import Figure
@@ -7,12 +10,48 @@ from matplotlib.figure import Figure
 from robot_localization.config import SimulationConfig
 from robot_localization.simulation import run_simulation
 from robot_localization.visualization import (
+    _configure_tk_libraries,
     _create_error_chart,
     _create_playback,
     _select_gif_indices,
     confidence,
     setup,
 )
+
+
+def test_tk_discovers_installed_scripts(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    tkinter = pytest.importorskip("tkinter")
+    tcl = tmp_path / "tcl" / f"tcl{tkinter.TclVersion}"
+    tk = tmp_path / "tcl" / f"tk{tkinter.TkVersion}"
+    for directory, script in ((tcl, "init.tcl"), (tk, "tk.tcl")):
+        directory.mkdir(parents=True)
+        (directory / script).touch()
+    monkeypatch.setattr(os, "environ", os.environ.copy())
+    monkeypatch.delenv("TCL_LIBRARY", raising=False)
+    monkeypatch.delenv("TK_LIBRARY", raising=False)
+
+    _configure_tk_libraries(tmp_path)
+
+    assert os.environ["TCL_LIBRARY"] == str(tcl)
+    assert os.environ["TK_LIBRARY"] == str(tk)
+
+
+def test_tk_preserves_override_and_ignores_missing_scripts(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    tkinter = pytest.importorskip("tkinter")
+    tcl = tmp_path / "tcl" / f"tcl{tkinter.TclVersion}"
+    tcl.mkdir(parents=True)
+    (tcl / "init.tcl").touch()
+    monkeypatch.setenv("TCL_LIBRARY", "custom")
+    monkeypatch.delenv("TK_LIBRARY", raising=False)
+
+    _configure_tk_libraries(tmp_path)
+
+    assert os.environ["TCL_LIBRARY"] == "custom"
+    assert "TK_LIBRARY" not in os.environ
 
 
 def test_overlapping_paths_have_distinct_styles() -> None:

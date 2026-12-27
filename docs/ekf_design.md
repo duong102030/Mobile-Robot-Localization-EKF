@@ -1,13 +1,12 @@
-# Extended Kalman Filter Step by Step
+# Extended Kalman Filter Derivation
 
-The Extended Kalman Filter (EKF) answers two questions at each time step.
-Where did the robot move? How uncertain is that estimate?
+The Extended Kalman Filter (EKF) estimates planar pose and propagates its
+uncertainty. This derivation follows [estimate](../src/robot_localization/algorithms/ekf.py)
+from [sensor readings](simulation_design.md) to the corrected pose.
+The [algorithm specification](../algorithm/algorithms.md) summarizes update
+timing and the [worked example](worked_example.md) evaluates one interval.
 
-Start with [how the sensors generate readings](simulation_design.md).
-For a calculation using actual numbers, see [one complete filter step](worked_example.md).
-The derivation below follows `estimate` in [ekf.py](../src/robot_localization/algorithms/ekf.py).
-
-## 1. Read the original equations
+## 1. State and observation models
 
 $$
 \begin{aligned}
@@ -398,8 +397,9 @@ for measurement noise introduced by the correction. Even a zero innovation
 can reduce uncertainty. Without a beacon the predicted pose and covariance
 pass through unchanged.
 
-The shared `correct` function uses $I_2$ for the two-component gyro
-input update and $I_3$ for the pose update. It restores numerical symmetry
+The shared `correct` function uses $I_2$ when a scalar gyroscope reading
+updates the two control components and $I_3$ when a position reading
+updates the three pose components. It restores numerical symmetry
 with $(P+P^\top)/2$. Consistent exact readings of deterministic quantities
 are redundant. Contradictions and other singular systems raise errors.
 

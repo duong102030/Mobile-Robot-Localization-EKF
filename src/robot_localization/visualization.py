@@ -1,5 +1,7 @@
 """Export the experiment, comparison plots and an animated AGV."""
 
+import os
+import sys
 from collections.abc import Callable
 from pathlib import Path
 
@@ -7,6 +9,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.animation import FuncAnimation, PillowWriter
 from matplotlib.axes import Axes
+from matplotlib.backends.backend_agg import FigureCanvasAgg
 from matplotlib.figure import Figure
 from matplotlib.lines import Line2D
 from matplotlib.patches import Ellipse, Patch, Polygon, Rectangle
@@ -27,6 +30,7 @@ MS_PER_S = 1000
 GIF_FPS = 10
 GIF_SPEED = 4
 GIF_DPI = 90
+PLAYBACK_SIZE_IN = (10.0, 7.4)
 ELLIPSE_PERIOD_S = 3.0
 DETAIL_TIME_FRACTION = 0.75
 PATH_MARGIN_M = 0.65
@@ -287,13 +291,35 @@ def _select_gif_indices(run: Run) -> list[int]:
     return np.rint(np.linspace(0, last, intervals + 1)).astype(int).tolist()
 
 
+def _configure_tk_libraries(base_prefix: Path) -> None:
+    """Locate matching Tcl/Tk scripts in the Windows Python installation."""
+    import tkinter
+
+    # A virtual environment may omit the base interpreter's script paths.
+    for name, version, script in (
+        ("tcl", tkinter.TclVersion, "init.tcl"),
+        ("tk", tkinter.TkVersion, "tk.tcl"),
+    ):
+        directory = base_prefix / "tcl" / f"{name}{version}"
+        if (directory / script).is_file():
+            os.environ.setdefault(f"{name.upper()}_LIBRARY", str(directory))
+
+
 def animate(run: Run, out: Path, live: bool) -> None:
     """Play a run interactively or save robot.gif to an existing directory.
 
     Live playback requests the simulation sample interval. GIF playback
     targets fourfold speed with timestamps rounded to recorded samples.
     """
-    fig = plt.figure(figsize=(10, 7.4))
+    if live:
+        if sys.platform == "win32" and plt.get_backend().lower().startswith("tk"):
+            _configure_tk_libraries(Path(sys.base_prefix))
+        fig = plt.figure(figsize=PLAYBACK_SIZE_IN)
+    else:
+        # Render GIF frames without initializing the desktop backend.
+        fig = Figure(figsize=PLAYBACK_SIZE_IN)
+        FigureCanvasAgg(fig)
+
     try:
         frame = _create_playback(fig, run)
         frames = range(len(run.time)) if live else _select_gif_indices(run)
@@ -307,4 +333,5 @@ def animate(run: Run, out: Path, live: bool) -> None:
                 out / "robot.gif", writer=PillowWriter(fps=GIF_FPS), dpi=GIF_DPI
             )
     finally:
-        plt.close(fig)
+        if live:
+            plt.close(fig)

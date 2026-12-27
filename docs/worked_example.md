@@ -1,14 +1,14 @@
-# One Extended Kalman Filter Step by Hand
+# Worked Example of an Extended Kalman Filter Update
 
 This example follows one 0.05 s interval when a beacon reading is available.
-The measurements and prior are chosen for arithmetic practice. They are
+The measurements and prior are illustrative. They are
 independent of the default seed. The simulator starts with zero covariance,
 whereas this example represents a later step with accumulated uncertainty.
 
 Use [the equation guide](ekf_design.md) for derivations. Numbers below are
 rounded for display. Keep full precision between steps.
 
-## 1. Start with the known inputs
+## 1. Inputs and prior uncertainty
 
 | Quantity | Value | Interpretation |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ rounded for display. Keep full precision between steps.
 The previous position standard deviation is $\sqrt{0.01}=0.10$ m
 on either axis. The heading standard deviation is $\sqrt{0.04}=0.20$ rad.
 
-## 2. What do the wheels predict?
+## 2. Encoder control and variance
 
 $$
 \begin{aligned}
@@ -49,7 +49,7 @@ $$
 
 The cross-covariance is zero because the wheel variances are equal.
 
-## 3. How much should the gyro change the prediction?
+## 3. Gyroscope gain and corrected control
 
 Gyro variance is $R_g=0.025^2=0.000625$ (rad/s)².
 The [scalar gain](ekf_design.md#3-fuse-the-gyroscope-with-the-encoders) is
@@ -73,7 +73,7 @@ $$
 The zero cross-covariance leaves $v_c=0.54$ m/s. Thus the input
 covariance is $M_c\approx\operatorname{diag}(0.0003645,0.00056882)$.
 
-## 4. Where does the robot move?
+## 4. Midpoint motion and covariance prediction
 
 The midpoint heading $a$ projects the 0.027 m move onto world x and y.
 
@@ -113,7 +113,7 @@ $d_x P_{\theta\theta}\approx0.027\times0.04=0.00108$ m·rad to the
 y–heading covariance. A small heading error now affects lateral position.
 This term explains the heading correction in the next step.
 
-## 5. What changes when the beacon arrives?
+## 5. Beacon correction
 
 Subtract the predicted position from the beacon reading.
 
@@ -149,7 +149,7 @@ K \approx
 \end{bmatrix}.
 $$
 
-For a quick check, neglect the tiny off-diagonal entries of $S$.
+To approximate the gain, neglect the tiny off-diagonal entries of $S$.
 The x gain is approximately $0.010000911/0.032500911=0.3077$.
 Thus about 31% of the 7.3 cm x disagreement enters the estimate.
 
@@ -189,7 +189,7 @@ so this example cannot determine the actual localization error.
 
 ## 6. Reproduce the calculation
 
-Run this block in Python after [installing the project](../README.md#installation).
+Run this block in Python after [installing the project](../README.md#installation-and-first-run).
 
 ```python
 import numpy as np

@@ -1,4 +1,6 @@
-# AGENTS.md — Academic writing, Microsoft Word and PowerPoint standards
+# Academic Writing, Microsoft Word and PowerPoint Standards
+
+For this project, verify experimental settings against the [simulation reference](../REFERENCE.md), equations against the [algorithm specification](../algorithm/algorithms.md) and numerical claims against the [validation results](../docs/test_plan.md). Use the [Markdown standards](../rules/rules_for_markdown.md) for repository guides.
 
 ## Choose the requested output
 
@@ -116,7 +118,7 @@ $$
 v_f = v_i + \Delta v
 $$
 
-**Where**
+#### Where
 
 - $v_f$ is the final velocity along the axis (m/s).
 - $v_i$ is the initial velocity along the same axis (m/s).
@@ -212,9 +214,9 @@ Supply the requested Word file and briefly explain how to update it. In desktop 
 
 ---
 
-# Technical PowerPoint Presentation Standards
+## Technical PowerPoint Presentation Standards
 
-## 1. Scope and normative language
+### 1. Scope and normative language
 
 These instructions govern the planning, generation, modification, rendering, and validation of professional PowerPoint presentations in this workspace. They apply to academic research, engineering, robotics, embedded systems, IoT, software architecture, and technical demonstrations.
 
@@ -224,7 +226,7 @@ These instructions govern the planning, generation, modification, rendering, and
 
 Explicit user requirements and approved institutional templates take precedence over the design defaults in this document. Technical accuracy, source integrity, and honest reporting of validation limitations remain mandatory. The presentation is intended for oral delivery, not merely a report converted into slides. Use English by default unless the user specifies another presentation language.
 
-## 2. Core objectives
+### 2. Core objectives
 
 - MUST prioritize technical accuracy, audience comprehension, logical structure, readability, and visual consistency.
 - MUST establish one primary message per slide and a coherent narrative across slides.
@@ -233,7 +235,7 @@ Explicit user requirements and approved institutional templates take precedence 
 - SHOULD use diagrams, charts, illustrations, equations, and purposeful animation instead of dense prose.
 - SHOULD adapt the level of detail and slide count to the audience and allocated presentation duration.
 
-## 3. Inputs and evidence
+### 3. Inputs and evidence
 
 - Inspect relevant user-provided documents, source code, datasets, configuration files, simulation artifacts, and templates before drafting.
 - Preserve original source files and datasets; never overwrite them without authorization.
@@ -242,7 +244,7 @@ Explicit user requirements and approved institutional templates take precedence 
 - Do not infer completed implementation solely from a design document or a proposed architecture.
 - If important inputs are missing, use clearly labeled assumptions or omit unsupported claims; document the gap.
 
-## 4. Presentation narrative and structure
+### 4. Presentation narrative and structure
 
 Select and combine sections according to the scope; do not mechanically include every section:
 
@@ -269,7 +271,7 @@ Select and combine sections according to the scope; do not mechanically include 
 
 The problem, objectives, methods, evaluation criteria, results, and conclusions MUST correspond to one another. Each section SHOULD have a clear transition to the next. Use appendix slides for detailed derivations, large tables, and extensive implementation details.
 
-## 5. Slide dimensions and layout system
+### 5. Slide dimensions and layout system
 
 | Property | Default |
 |---|---|
@@ -289,7 +291,7 @@ The problem, objectives, methods, evaluation criteria, results, and conclusions 
 - Do not shrink an overcrowded slide to fit; simplify or split it.
 - Choose layouts based on content: text and illustration, comparison, full-width diagram, chart, process flow, result summary, or section divider.
 
-## 6. Typography
+### 6. Typography
 
 Use at most two primary font families, excluding specialized mathematical and code fonts. Recommended defaults: Aptos or Arial for general text, Cambria Math for equations, and Consolas or JetBrains Mono for code. Use compatible fallbacks and verify actual rendering.
 
@@ -312,7 +314,7 @@ Use at most two primary font families, excluding specialized mathematical and co
 - Main content SHOULD remain at least 18 pt. Smaller text is reserved for supporting details and must remain readable at presentation scale.
 - Verify text wrapping, line spacing, glyph support, and mathematical symbol rendering.
 
-## 7. Color and visual identity
+### 7. Color and visual identity
 
 Default light technical theme (override for approved branding):
 
@@ -335,7 +337,7 @@ Default light technical theme (override for approved branding):
 - Do not rely on color alone: use labels, symbols, patterns, or line styles.
 - Avoid unnecessary gradients, shadows, 3D effects, and decorative visual clutter.
 
-## 8. Content density and readability
+### 8. Content density and readability
 
 - Each slide MUST communicate a primary takeaway.
 - Prefer approximately 3–5 concise main points when a bullet layout is appropriate; avoid arbitrary bullet counts for diagrams or results slides.
@@ -344,7 +346,7 @@ Default light technical theme (override for approved branding):
 - Keep a clear visual reading order. Group related content and maintain separation between unrelated groups.
 - Introduce acronyms and technical terminology before relying on them.
 
-## 9. Images and illustrations
+### 9. Images and illustrations
 
 - Use relevant, high-quality images that explain concepts, demonstrate behavior, identify hardware, or support evidence.
 - Prefer SVG or editable native shapes for technical illustrations; use sufficiently high-resolution PNG or JPEG when appropriate.
@@ -355,7 +357,7 @@ Default light technical theme (override for approved branding):
 - Do not substitute decorative imagery for necessary technical content.
 - Provide meaningful alternative text for key visuals when supported.
 
-## 10. Technical diagrams and architecture
+### 10. Technical diagrams and architecture
 
 Use system architecture diagrams, hardware block diagrams, software architecture diagrams, data-flow diagrams, sequence diagrams, state machines, flowcharts, network topologies, control block diagrams, and signal-flow diagrams as appropriate.
 
@@ -369,7 +371,7 @@ Use system architecture diagrams, hardware block diagrams, software architecture
 - For complex diagrams, provide a high-level overview before detailed views.
 - Verify diagrams against the actual architecture and implementation; identify proposed components explicitly.
 
-## 11. Mathematical equations and scientific notation
+### 11. Mathematical equations and scientific notation
 
 - Use standard mathematical notation and consistent symbols throughout.
 - Prefer editable native PowerPoint equations / Office Math Markup Language (OMML) where supported. LaTeX MAY serve as the source representation. Use high-quality vector rendering when editable equations are unavailable and disclose the limitation.
@@ -381,7 +383,7 @@ Use system architecture diagrams, hardware block diagrams, software architecture
 - Break complex derivations into progressive steps; place complete derivations in the appendix when necessary.
 - Number equations when cross-referencing is required. Preserve equation source files for reproducibility.
 
-## 12. Tables
+### 12. Tables
 
 - Use tables for structured comparisons, parameters, and numerical results, not as a default layout for prose.
 - Include meaningful headers and units. Maintain consistent precision and alignment.
@@ -390,7 +392,7 @@ Use system architecture diagrams, hardware block diagrams, software architecture
 - Prefer editable native tables over screenshots.
 - Preserve the meaning of missing values; do not replace missing measurements with zero.
 
-## 13. Charts, simulation, and experimental results
+### 13. Charts, simulation, and experimental results
 
 | Analytical purpose | Recommended chart |
 |---|---|
@@ -411,7 +413,7 @@ Use system architecture diagrams, hardware block diagrams, software architecture
 - Preserve source datasets and plotting scripts. Prefer editable charts when supported; use vector plots for specialized scientific visualization.
 - Never fabricate or silently alter experimental results. Document preprocessing and transformations.
 
-## 14. Source code and algorithms
+### 14. Source code and algorithms
 
 - Show only code necessary to explain the concept; prefer approximately 8–15 lines per slide when practical.
 - Use a monospaced font, correct indentation, and consistent syntax highlighting.
@@ -420,7 +422,7 @@ Use system architecture diagrams, hardware block diagrams, software architecture
 - Distinguish pseudocode from executable code. Verify examples against the implementation.
 - Move extensive code into appendices or accompanying source files.
 
-## 15. References and attribution
+### 15. References and attribution
 
 - Use a consistent citation style, preferably IEEE for engineering presentations unless otherwise specified.
 - Cite external claims, figures, adapted diagrams, equations, datasets, and research findings as appropriate.
@@ -429,7 +431,7 @@ Use system architecture diagrams, hardware block diagrams, software architecture
 - Verify bibliographic metadata and links when possible; disclose unverifiable references rather than inventing them.
 - Distinguish original work, adapted material, and reproduced figures. Respect applicable licensing and attribution requirements.
 
-## 16. Academic and engineering requirements
+### 16. Academic and engineering requirements
 
 - Define the research problem, practical significance, objectives, and contributions.
 - Describe assumptions, constraints, methodology, hardware/software configuration, and reproducible evaluation conditions.
@@ -437,15 +439,15 @@ Use system architecture diagrams, hardware block diagrams, software architecture
 - Separate implemented features from planned features, and simulated performance from physical validation.
 - Conclusions MUST be supported by evidence and MUST NOT overstate the results.
 
-## 17. Technical animation and dynamic visualization
+### 17. Technical animation and dynamic visualization
 
-### 17.1 Objective and mandatory planning decision
+#### 17.1 Objective and mandatory planning decision
 
 Technical animation is a core presentation capability, not a decorative afterthought. During slide planning, evaluate every slide for dynamic visualization. When movement, causality, timing, state changes, or sequential processing are important to understanding a concept, the agent MUST implement a purposeful animated demonstration or document why it cannot be reliably delivered and provide an appropriate fallback.
 
 A static arrow alone is not an animated data flow. Do not label a static diagram, static slide export, or unimplemented animation specification as a completed animation.
 
-### 17.2 Candidate scenarios
+#### 17.2 Candidate scenarios
 
 - Communication protocols and moving packets: MQTT, TCP/IP, UART, SPI, I2C, CAN, Ethernet.
 - Client/server exchanges, message routing, acknowledgments, retries, and error handling.
@@ -454,7 +456,7 @@ A static arrow alone is not an animated data flow. Do not label a static diagram
 - UWB ranging, multilateration, localization, and sensor fusion.
 - Feedback control, signal propagation, mathematical transformations, convergence, and mechanical motion.
 
-### 17.3 Animated data-flow diagrams
+#### 17.3 Animated data-flow diagrams
 
 - Keep architecture components and connector paths stable while moving visual packet or signal objects along the correct paths.
 - Clearly identify sources, destinations, protocols, message types, and direction.
@@ -465,7 +467,7 @@ A static arrow alone is not an animated data flow. Do not label a static diagram
 - Keep moving objects and labels readable throughout the entire animation.
 - Label playback speed as illustrative unless derived from verified system timing.
 
-### 17.4 Example: MQTT telemetry — required pattern for similar communication slides
+#### 17.4 Example: MQTT telemetry — required pattern for similar communication slides
 
 This is an illustrative architecture, not a claim about any particular project:
 
@@ -503,13 +505,13 @@ Example application payload (illustrative):
 - Do not imply that MQTT always uses acknowledgments. If QoS is shown, represent the appropriate QoS exchange accurately for each relevant link. Broker-to-subscriber delivery QoS may differ from publisher-to-broker QoS.
 - Do not present WebSocket as a mandatory part of MQTT; it is one possible application transport in this example.
 
-### 17.5 Algorithm and state visualization
+#### 17.5 Algorithm and state visualization
 
 Show initial conditions, input, intermediate states, decisions, iterations, and final results. The animation MUST follow the algorithm actually being described.
 
 For A* or other path planning, show relevant start/goal states, obstacles, explored nodes, cost evaluation, and selected path. For fleet coordination, show task assignment, robot movement, conflict detection, reservations, waiting, replanning, and completion as applicable. For RTOS and state machines, show the actual scheduling policy or transition conditions rather than an invented execution order.
 
-### 17.6 Mathematical and robotics animation
+#### 17.6 Mathematical and robotics animation
 
 - Synchronize geometry, variable values, equations, vectors, graphs, and coordinate frames.
 - Preserve correct mathematical relationships and meaningful units.
@@ -518,7 +520,7 @@ For A* or other path planning, show relevant start/goal states, obstacles, explo
 - Prefer replay of actual simulation traces when available. Label synthetic demonstrations and illustrative timing.
 - Do not present a conceptual animation as an experimentally validated result.
 
-### 17.7 Implementation selection
+#### 17.7 Implementation selection
 
 Select and verify the implementation capability before committing to an animation method. Preferred order depends on the technical scenario:
 
@@ -542,7 +544,7 @@ Select and verify the implementation capability before committing to an animatio
 - Sequential slides are the reliable static fallback; they MUST NOT be misrepresented as continuous motion. Morph-based sequences count as motion only when the transition is actually implemented and supported.
 - Never rely on a browser widget, remote webpage, or external video URL as the sole implementation of required offline animation.
 
-### 17.8 Timing and presenter control
+#### 17.8 Timing and presenter control
 
 | Effect | Suggested presentation duration |
 |---|---:|
@@ -562,7 +564,7 @@ These values are illustrative presentation defaults, not system latency specific
 - Provide an appropriate way to pause, restart, or advance complex demonstrations when the chosen format supports it.
 - Ensure critical information remains understandable without motion, including in static exports and reduced-motion use cases.
 
-### 17.9 Animation storyboard and asset metadata
+#### 17.9 Animation storyboard and asset metadata
 
 Before generating a dynamic slide, record at least:
 
@@ -590,7 +592,7 @@ Example machine-readable configuration (illustrative, not a library API):
 }
 ```
 
-### 17.10 Dynamic quality and playback validation
+#### 17.10 Dynamic quality and playback validation
 
 - Verify path coordinates, direction, object visibility, layering, trigger order, timing, final state, and readability at intermediate frames.
 - Inspect native animation timing definitions and media relationships when programmatic inspection is possible.
@@ -601,7 +603,7 @@ Example machine-readable configuration (illustrative, not a library API):
 - If target playback cannot be tested, report `NOT TESTED` and provide the exact limitations and manual verification steps. Do not claim successful playback.
 - Provide a static fallback containing essential information for PDF export. If the first animation frame omits important information, generate a dedicated static export or summary slide.
 
-## 18. Speaker notes and delivery
+### 18. Speaker notes and delivery
 
 - Provide notes for complex technical slides and all dynamic demonstrations unless explicitly excluded.
 - Include the key message, omitted technical details, assumptions, transitions, and interpretation of results.
@@ -609,7 +611,7 @@ Example machine-readable configuration (illustrative, not a library API):
 - Notes should support oral delivery, not merely duplicate visible text.
 - Estimate total presentation time when a duration is specified; clearly distinguish estimates from measured rehearsal time.
 
-## 19. Programmatic generation and maintainability
+### 19. Programmatic generation and maintainability
 
 - Produce a valid, editable `.pptx`; preserve text, shapes, charts, tables, and equations as editable objects wherever practical.
 - Centralize theme, typography, dimensions, spacing, and animation defaults.
@@ -636,7 +638,7 @@ Candidate tools (select only after checking actual capabilities):
 
 Tool availability is not guaranteed. Choose the method appropriate to the host environment, output requirements, and target presentation software. Do not claim a capability solely because a tool is listed here.
 
-## 20. Recommended project structure
+### 20. Recommended project structure
 
 ```text
 presentation/
@@ -675,7 +677,7 @@ presentation/
 
 Adapt this structure to the existing repository; do not restructure unrelated project files. Create only directories and dependency manifests that are actually needed.
 
-## 21. Agent execution workflow
+### 21. Agent execution workflow
 
 1. Analyze user requirements, audience, duration, target software, and reference materials.
 2. Verify evidence, identify missing inputs, and record assumptions.
@@ -692,9 +694,9 @@ Adapt this structure to the existing repository; do not restructure unrelated pr
 13. Export requested deliverables and verify their appearance and accessibility.
 14. Report implementation decisions, validation evidence, and unresolved limitations.
 
-## 22. Quality assurance checklist
+### 22. Quality assurance checklist
 
-### 22.1 Content and evidence
+#### 22.1 Content and evidence
 
 Apply A18 and M1 to slides and speaker notes where applicable.
 
@@ -706,7 +708,7 @@ Apply A18 and M1 to slides and speaker notes where applicable.
 - [ ] Conclusions correspond to the objectives and evidence.
 - [ ] No unintended placeholders, fabricated data, or incomplete content remain.
 
-### 22.2 Static visual quality
+#### 22.2 Static visual quality
 
 - [ ] Slide dimensions, typography, color, margins, and footer are consistent.
 - [ ] Titles, text, equations, chart labels, and figure captions are readable.
@@ -716,7 +718,7 @@ Apply A18 and M1 to slides and speaker notes where applicable.
 - [ ] Content density is appropriate for oral delivery.
 - [ ] Every slide has been rendered and inspected individually and as part of the full deck, or the missing inspection has been disclosed.
 
-### 22.3 Dynamic visual quality
+#### 22.3 Dynamic visual quality
 
 - [ ] Every slide has been evaluated for animation suitability.
 - [ ] Selected dynamic slides include actual motion or a documented fallback.
@@ -727,7 +729,7 @@ Apply A18 and M1 to slides and speaker notes where applicable.
 - [ ] Actual target slide-show playback has been tested or explicitly marked `NOT TESTED`.
 - [ ] Static fallbacks preserve the essential technical explanation.
 
-### 22.4 File integrity and deliverables
+#### 22.4 File integrity and deliverables
 
 - [ ] The `.pptx` is structurally valid and opens in an available compatible application.
 - [ ] Required assets and fonts are available or compatible fallbacks are documented.
@@ -737,7 +739,7 @@ Apply A18 and M1 to slides and speaker notes where applicable.
 - [ ] Source scripts and generation instructions are available when requested or applicable.
 - [ ] All final deliverables exist and are accessible.
 
-## 23. Mandatory visual inspection and defect handling
+### 23. Mandatory visual inspection and defect handling
 
 Successful file generation alone is insufficient. Render all slides to images whenever a compatible renderer is available. Inspect both individual slides at readable resolution and a montage for consistency. Inspect representative animation frames separately. Fix identified defects, re-render changed slides, and repeat relevant checks.
 
@@ -751,7 +753,7 @@ Assign defect severity:
 
 Use `PASS`, `FAIL`, `NOT TESTED`, or `NOT APPLICABLE` for validation outcomes. Record the tool/environment, evidence, affected slide IDs, and unresolved issues. Never mark a check as passed without appropriate evidence. If rendering or playback is unavailable, state the limitation and do not substitute a static check for a dynamic one.
 
-## 24. Final deliverables
+### 24. Final deliverables
 
 Unless the user requests otherwise, the primary deliverable MUST be `presentation.pptx`. Additional deliverables SHOULD include:
 
@@ -763,7 +765,7 @@ Unless the user requests otherwise, the primary deliverable MUST be `presentatio
 
 For a dynamic presentation, document each animated slide's implementation type (native, embedded media, Morph, or staged fallback), presenter controls, playback verification status, and editability limitations. Do not provide an empty or misleading placeholder file in place of a requested artifact.
 
-## 25. Definition of done and final reporting
+### 25. Definition of done and final reporting
 
 A presentation is complete only when the requested files exist, the narrative is coherent, technical content is accurate, mandatory rules are satisfied, and no unresolved P0 defects remain. All relevant checks MUST be supported by actual evidence; unavailable checks MUST be disclosed.
 

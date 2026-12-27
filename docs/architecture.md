@@ -1,11 +1,8 @@
 # Localization Architecture
 
-## Reading order
-
-1. [Derive sensor readings from the robot path](simulation_design.md).
-2. [Follow one filter step with numbers](worked_example.md).
-3. [Derive the motion, gain and covariance equations](ekf_design.md).
-4. [Check the simulation against the test plan](test_plan.md).
+The [command line](../REFERENCE.md#command-line) launches one experiment.
+The controller uses the same wheel readings for both estimators. Evaluation
+compares their recorded poses against ground truth.
 
 ## Data flow
 
@@ -14,7 +11,8 @@ flowchart LR
     Command --> Truth
     Command --> Sensors
     Truth --> Sensors
-    Generator --> Sensors
+    Generator[Seeded generator] --> Sensors
+    Sensors --> Run
     Sensors --> Odometry
     Sensors --> Filter
     Truth --> Run
@@ -31,15 +29,15 @@ Modules are under [src/robot_localization](../src/robot_localization/).
 
 | Module | Responsibility |
 | --- | --- |
-| config | Validate immutable experiment settings |
-| models | Compute reference velocities, wheel transform and midpoint motion |
-| sensors | Convert physical motion into a Sample using an injected generator |
-| algorithms/ekf | Predict and correct pose with the Extended Kalman Filter (EKF) |
-| simulation | Align observations and record the Run |
-| evaluation | Calculate position and heading errors and ellipse axes |
-| export | Persist numeric samples and experiment settings |
-| visualization | Render trajectories and robot motion |
-| __main__ | Parse options and configure logging |
+| `config.py` | Validate immutable experiment settings |
+| `models.py` | Compute reference velocities, wheel transform and midpoint motion |
+| `sensors.py` | Convert physical motion into a Sample using an injected generator |
+| `algorithms/ekf.py` | Predict and correct pose with the Extended Kalman Filter (EKF) |
+| `simulation.py` | Align observations and record the Run |
+| `evaluation.py` | Calculate position and heading errors and ellipse axes |
+| `export.py` | Persist numeric samples and experiment settings |
+| `visualization.py` | Render trajectories and robot motion |
+| `__main__.py` | Parse options and configure logging |
 
 The simulation accepts keyword arguments `sensor` and `estimator`.
 A sensor receives body velocity, end-of-step position, a beacon timing flag,
@@ -51,3 +49,46 @@ pose is shared. Missing observations are represented by Python `None`.
 
 Import `simulate` directly from `robot_localization.simulation`.
 Project conventions are defined in [AGENTS.md](../AGENTS.md).
+
+## Sample sequence
+
+```mermaid
+sequenceDiagram
+    participant C as Controller
+    participant S as Sensor model
+    participant E as Estimator
+    participant R as Run arrays
+    loop Each sampling interval
+        C->>C: Integrate midpoint command
+        C->>S: Command, end position, schedule, settings and generator
+        S-->>C: Wheel rates, gyro and optional beacon
+        C->>C: Advance wheel odometry
+        C->>E: Previous pose, covariance, sample and settings
+        E-->>C: Updated pose and covariance
+        C->>R: Record aligned sample
+    end
+```
+
+## Command lifecycle
+
+```mermaid
+stateDiagram-v2
+    [*] --> Parsing
+    Parsing --> Rejected: Invalid arguments
+    Parsing --> Simulating: Parsed arguments
+    Simulating --> Rejected: ValueError
+    Rejected --> [*]
+    Simulating --> Exporting: Run complete
+    Exporting --> Reporting: JSON and CSV saved
+    Reporting --> PlaybackOptions: PNG saved
+    PlaybackOptions --> [*]: No playback
+    PlaybackOptions --> SavingGIF: GIF requested
+    PlaybackOptions --> Live: Live only
+    SavingGIF --> Live: Live also requested
+    SavingGIF --> [*]: GIF only
+    Live --> [*]: Window closed
+```
+
+The parser reports invalid arguments and simulation `ValueError` exceptions
+with exit status 2. File and rendering errors propagate. A failed render
+can leave data files in place. See [troubleshooting](../REFERENCE.md#troubleshooting).

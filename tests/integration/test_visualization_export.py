@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+import pytest
 from PIL import Image, ImageSequence
 
 from robot_localization.config import SimulationConfig
@@ -9,8 +10,13 @@ from robot_localization.simulation import run_simulation
 from robot_localization.visualization import animate, report
 
 
-def test_export_writes_complete_short_animation(tmp_path: Path) -> None:
+def test_export_writes_complete_short_animation(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     run = run_simulation(SimulationConfig(duration_s=1.2, dt_s=0.1))
+    monkeypatch.setattr(
+        "matplotlib.pyplot.figure", lambda **kwargs: pytest.fail("GUI requested")
+    )
 
     report(run, tmp_path)
     animate(run, tmp_path, live=False)

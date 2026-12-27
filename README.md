@@ -1,24 +1,34 @@
 # Mobile Robot Localization with an Extended Kalman Filter
 
-This Python project compares wheel odometry and an Extended Kalman Filter
-(EKF) against a simulated differential-drive robot on a 60 s figure eight.
-The EKF fuses wheel encoders with the gyroscope of an inertial measurement
-unit (IMU) and simulated absolute position measurements.
-The scope is planar kinematics. Motor dynamics, contact physics and
-accelerometer integration are outside the model.
+This Python simulation compares wheel odometry and an Extended Kalman Filter
+(EKF) against ground truth on a 60 s figure eight. The EKF combines wheel
+encoders, a gyroscope and position beacons.
 
-## Installation
+## Installation and first run
 
-Use Python 3.11 or later and pip. Run these commands from the repository root
-in a POSIX shell. The development extra includes testing and analysis tools.
+Use Python 3.11 or later with pip. Open a terminal in the repository root
+and run the block for your operating system.
+
+### Windows PowerShell
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e .
+.\.venv\Scripts\python.exe -m robot_localization
+```
+
+### macOS and Linux
 
 ```bash
 python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -e '.[dev]'
+.venv/bin/python -m pip install -e .
+.venv/bin/python -m robot_localization
 ```
 
 ## Execution and configuration
+
+Activate the environment once per terminal with `.\.venv\Scripts\Activate.ps1`
+in PowerShell or `source .venv/bin/activate` in Bash. Run one command at a time.
 
 ```bash
 python -m robot_localization --live
@@ -28,63 +38,34 @@ python -m robot_localization --no-beacon --out results/gyro
 python -m robot_localization --no-gyro --out results/beacon
 ```
 
-Use `--live` with an interactive Matplotlib backend and a display.
-The live view and GIF show ground truth as a thick near-black line,
-odometry as orange dashes and EKF as a green dash-dot line. The two
-charts track position error (cm) and absolute wrapped heading error
-(degrees) against ground truth. Dots mark the current sample.
+Live playback requires a graphical desktop. On Windows, the program
+locates [Tcl/Tk scripts](REFERENCE.md#windows-live-playback) automatically
+for the Tk backend. Close the window to finish playback. The second command saves
+`results/robot.gif`. The last three commands write separate reports for
+10% slip, gyro without beacons and beacons without gyro.
+See [experiment comparisons](REFERENCE.md#compare-experiments) for expected results.
 
-The original `python main.py` command still defaults to `outputs/`.
-The package entry point defaults to `results/`. Use a separate directory
-per experiment because existing files with matching names are replaced.
+## Results
 
-| File | Content |
-| --- | --- |
-| `config.json` | Seed, timing, geometry, noise and enabled corrections |
-| `run.csv` | Synchronized states, sensor samples and EKF covariance |
-| `comparison.png` | Trajectories, position ellipses and error history |
-| `robot.gif` | Optional top-down animation at 4× default speed |
-
-The default seed is 8. Slip is a fractional standard deviation of 0.05.
-The default root mean square position error (RMSE) in meters is shown below.
+Open `results/comparison.png` to compare trajectories and position errors.
+The same directory contains `run.csv` and `config.json`. The default run
+uses seed 8 and 5% wheel slip standard deviation. The terminal reports
+root mean square position error (RMSE).
 
 ```text
 RMSE (m)  Odometry 0.17161  EKF 0.05885
 ```
 
-## Architecture
-
-The simulation coordinates the motion model, sensors and estimator.
-Evaluation, export and visualization consume the recorded run.
-Use the Python interface to change timing, geometry or noise.
-
-```python
-from robot_localization.config import Noise, SimulationConfig
-from robot_localization.simulation import run_simulation
-
-config = SimulationConfig(dt_s=0.025, noise=Noise(slip=0.03))
-run = run_simulation(config)
-print(run.rmse(run.ekf))
-```
-
-## Verification
-
-```bash
-python -m ruff check .
-python -m ruff format --check .
-python -m mypy .
-python -m pytest -q --cov=robot_localization.algorithms --cov-report=term-missing --cov-fail-under=90
-```
-
 ## Documentation
 
-- [Assignment specification](Assignment_requirements/topic-08-ekf-robot-localization.md)
-- [Architecture and interfaces](docs/architecture.md)
-- [Simulation and sensor assumptions](docs/simulation_design.md)
-- [EKF equations and uncertainty](docs/ekf_design.md)
-- [Test plan](docs/test_plan.md)
-- [Engineering rules](AGENTS.md)
+- [Options, Python interface and tests](REFERENCE.md)
+- [Architecture](docs/architecture.md) and [simulation](docs/simulation_design.md)
+- [Algorithms](algorithm/algorithms.md), [EKF derivation](docs/ekf_design.md)
+  and [worked example](docs/worked_example.md)
+- [Validation results](docs/test_plan.md) and [assignment](Assignment_requirements/topic-08-ekf-robot-localization.md)
+- [Engineering rules](AGENTS.md), [Markdown standards](rules/rules_for_markdown.md)
+  and [report guidelines](báo_cáo/rules_for_docs.md)
 
 ## License
 
-No license file is present in this repository.
+The repository has no license file.

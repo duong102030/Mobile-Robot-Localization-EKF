@@ -1,9 +1,10 @@
-# From the Figure Eight to Sensor Readings
+# Figure-Eight Simulation and Sensor Models
 
-The simulator answers two different questions. Given a path, how fast should
-the robot drive and turn? Given that motion, what would each sensor report?
-The [filter](ekf_design.md) works in the opposite direction, starting with
-the readings and estimating the pose.
+The [simulator](../src/robot_localization/simulation.py) integrates the
+reference commands to generate ground truth. The sensor model samples
+noisy rates and positions. The [filter](ekf_design.md) estimates pose
+from these readings. The [algorithm specification](../algorithm/algorithms.md)
+defines the order of operations.
 
 ## 1. Time and coordinate frames
 
@@ -195,24 +196,19 @@ generator. All errors are independent across channels and steps. Disabling
 fusion preserves the draws. The model excludes sustained sliding, sensor
 bias and motor dynamics.
 
-## 5. Read a recorded run
+## 5. Sample alignment
 
-The comma-separated values (CSV) file starts with the initial pose.
-The settings in `config.json` describe the experiment.
-
-| Columns in `run.csv` | Meaning | Units |
+| Default index | Time | Recorded observations |
 | --- | --- | --- |
-| `t` | Time | s |
-| `x,y,theta` | Ground truth | m, m, rad |
-| `ox,oy,otheta` | Encoder-only odometry | m, m, rad |
-| `ex,ey,etheta` | Filtered pose | m, m, rad |
-| `left,right,gyro` | Wheel rates and body yaw rate | rad/s |
-| `bx,by` | Absolute position | m, m |
-| `Pxx` through `Ptt` | Pose covariance in row-major order, t denotes heading here | m², m·rad or rad² |
+| 0 | 0 s | Known initial pose, zero covariance and no sensor readings |
+| 1 | 0.05 s | Wheel and gyro rates for the interval centered at 0.025 s |
+| 20 | 1 s | Rates and first end-of-step beacon position |
+| 1,200 | 60 s | Final rates and 60th beacon position |
 
-Missing sensor values are recorded as `NaN`. The CSV uses nine significant
-digits. Continue with [the filter equations](ekf_design.md) to interpret
-the difference between the three trajectories.
+Compare the three poses at the same index. The corrected state already
+includes the beacon when fusion is enabled and a reading is due.
+See the [output schema](../REFERENCE.md#output-schema) for column order
+and missing values.
 
 ## Reference
 

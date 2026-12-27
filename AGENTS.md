@@ -1,4 +1,6 @@
-# AGENTS.md
+# Engineering Standards for Mobile Robot Localization
+
+Use the [Markdown standards](rules/rules_for_markdown.md) for documentation and the [simulation reference](REFERENCE.md) for supported interfaces and checks.
 
 ## 1. Purpose and Scope
 
@@ -153,7 +155,7 @@ def calculate_distance(speed_mps: float, duration_s: float) -> float:
 
 ### PY-007 — Source code comments
 
-Write English comments immediately above each non-obvious logical block. Explain its intent, assumptions, rationale or numerical constraint. Use `# ` for normal comments. Add inline comments sparingly. Do not narrate every assignment, duplicate names, retain dead code in comments or add inaccurate comments. Update comments with behavior changes. Use `TODO(issue-id): reason` for tracked deferred work.
+Write English comments immediately above each non-obvious logical block. Explain its intent, assumptions, rationale or numerical constraint. Begin normal comments with `#` followed by one space. Add inline comments sparingly. Do not narrate every assignment, duplicate names, retain dead code in comments or add inaccurate comments. Update comments with behavior changes. Use `TODO(issue-id): reason` for tracked deferred work.
 
 Non-compliant:
 
@@ -327,39 +329,23 @@ Reuse the conversion when it represents a shared domain operation; do not abstra
 
 ### ARCH-001 — Repository organization
 
-Use the following proposed layout for a new repository. Adapt to an existing layout without unnecessary moves. Keep runtime dependencies declared in `pyproject.toml` and development tools in a development dependency group or extra.
+Preserve the existing layout and avoid unnecessary moves. Declare runtime
+dependencies in [pyproject.toml](pyproject.toml) and development tools in
+the `dev` extra. Keep executable logic in the package.
 
-```text
-repository/
-├── AGENTS.md
-├── README.md
-├── pyproject.toml
-├── .gitignore
-├── src/robot_localization/
-│   ├── __init__.py
-│   ├── config.py
-│   ├── __main__.py
-│   ├── models/
-│   ├── sensors/
-│   ├── algorithms/
-│   ├── simulation/
-│   ├── evaluation/
-│   └── visualization/
-├── tests/
-│   ├── unit/
-│   └── integration/
-├── docs/
-│   ├── architecture.md
-│   ├── coding_standard.md
-│   ├── ekf_design.md
-│   ├── simulation_design.md
-│   └── test_plan.md
-└── results/
-```
+| Path | Responsibility |
+| --- | --- |
+| [main.py](main.py) | Legacy command-line wrapper |
+| [src/robot_localization](src/robot_localization/) | Configuration, simulation, sensors, models, evaluation, export and visualization |
+| [algorithms](src/robot_localization/algorithms/) | Extended Kalman Filter (EKF) |
+| [tests](tests/) | Unit and integration tests |
+| [README](README.md) and [reference](REFERENCE.md) | First run, configuration, interfaces and checks |
+| [Algorithm specification](algorithm/algorithms.md) and [design guides](docs/) | Models, coordination, derivations and validation |
+| `results/` and `outputs/` | Ignored experiment artifacts |
 
 Non-compliant: one `main.py` containing sensor simulation, EKF mathematics, file I/O and plotting.
 
-Compliant: `algorithms/ekf.py` implements estimation; `visualization/` renders supplied results; `simulation/` coordinates execution. Generated artifacts belong in `results/` and are ignored by default unless selected as documented reference outputs.
+Compliant: `algorithms/ekf.py` implements estimation; `visualization.py` renders supplied results; `simulation.py` coordinates execution. Generated artifacts belong in `results/` and are ignored by default unless selected as documented reference outputs.
 
 ### ARCH-002 — Design patterns
 
@@ -414,7 +400,7 @@ The simulation controller records the estimate; evaluation and visualization con
 
 ### ROB-001 — Units and coordinate frames
 
-Use SI units internally: meters, seconds, radians, m/s and rad/s. Include unit suffixes in ambiguous identifiers. Document world/body frame conventions, wheel ordering, angle sign and wrap interval. Convert at boundaries. For the proposed planar model, use counterclockwise positive yaw and `[-pi, pi)` normalization.
+Use SI units internally: meters, seconds, radians, m/s and rad/s. Include unit suffixes in ambiguous identifiers. Document world/body frame conventions, wheel ordering, angle sign and wrap interval. Convert at boundaries. For the planar model, use counterclockwise positive yaw and `[-pi, pi)` normalization.
 
 Non-compliant:
 
@@ -450,7 +436,7 @@ kalman_gain = np.linalg.solve(
 
 ### ROB-003 — EKF implementation
 
-Keep state, control and measurement models consistent with their documented dimensions. The initial design uses planar pose `[x, y, theta]`, control `[v, omega]`, encoder/IMU inputs for prediction, and simulated absolute position for correction. This is a proposed design decision; revise the model explicitly if angular velocity becomes a measured state. Never feed a gyroscope rate into a heading measurement equation without a justified model. Document Jacobians, noise covariance units, independence assumptions and sensor update timing. Normalize angular states and angular innovations where applicable. Prefer the Joseph covariance update and preserve covariance symmetry. Do not hide invalid or singular covariance with arbitrary jitter; diagnose and document any regularization.
+Keep state, control and measurement models consistent with their documented dimensions. The implementation uses planar pose `[x, y, theta]`, control `[v, omega]`, encoder/IMU inputs for prediction, and simulated absolute position for correction. Revise the model explicitly if angular velocity becomes a measured state. Never feed a gyroscope rate into a heading measurement equation without a justified model. Document Jacobians, noise covariance units, independence assumptions and sensor update timing. Normalize angular states and angular innovations where applicable. Prefer the Joseph covariance update and preserve covariance symmetry. Do not hide invalid or singular covariance with arbitrary jitter; diagnose and document any regularization.
 
 Non-compliant:
 
@@ -486,11 +472,8 @@ noise = np.random.normal(0.0, 0.05)
 Compliant:
 
 ```python
-rng = np.random.default_rng(config.random_seed)
-slip_fraction = rng.uniform(
-    -config.max_slip_fraction,
-    config.max_slip_fraction,
-)
+rng = np.random.default_rng(config.seed)
+slip_fraction = rng.normal(0.0, config.noise.slip, size=2)
 ```
 
 ## 5. Testing Rules
@@ -545,7 +528,7 @@ Cover nominal behavior, boundary conditions, invalid inputs and numerical invari
 | --- | --- |
 | Motion model | Stationary, straight, turning, angle wrapping, invalid dt |
 | Jacobians | Analytical derivatives against finite differences |
-| Sensors | Zero noise, seeded noise, slip limits, invalid parameters |
+| Sensors | Zero noise, seeded noise, Gaussian slip statistics, invalid parameters |
 | EKF prediction | Expected pose, covariance propagation |
 | EKF correction | Known analytical update, zero innovation, missing measurement |
 | Covariance | Finite, symmetric and positive semidefinite within tolerance |
@@ -571,7 +554,7 @@ Select tolerances based on the numerical scale. Evaluate EKF improvements across
 
 ### DOC-001 — Technical writing
 
-Write repository documentation in English Markdown under `docs/`. Use concise, formal, objective technical language. Define acronyms at first use. State requirements, assumptions, interfaces, equations, units, constraints, verification methods and limitations as applicable. Avoid conversational expressions, marketing claims, filler and duplicated content. Distinguish implemented behavior from proposed behavior. Keep documentation synchronized with code.
+Write repository documentation in English Markdown. Follow the [required locations](rules/rules_for_markdown.md#deliverables) and keep supporting guides under `docs/`. Use concise, formal, objective technical language. Define acronyms at first use. State requirements, assumptions, interfaces, equations, units, constraints, verification methods and limitations as applicable. Avoid conversational expressions, marketing claims, filler and duplicated content. Distinguish implemented behavior from proposed behavior. Keep documentation synchronized with code.
 
 Non-compliant: “Now let's try this really cool filter and see how well it works.”
 
@@ -585,15 +568,7 @@ Use uppercase `README.md` at the repository root as the project entry point. Inc
 
 Non-compliant: “Run the Python file to start.”
 
-Compliant (proposed command sequence once packaging exists):
-
-```bash
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install -e '.[dev]'
-python -m robot_localization
-python -m pytest
-```
+Maintain the [first run](README.md#installation-and-first-run) on Windows and POSIX systems. Keep development commands in the [testing reference](REFERENCE.md#testing-and-validation).
 
 ### DOC-003 — Markdown formatting
 
@@ -619,21 +594,21 @@ state = np.array([x_m, y_m, heading_rad])
 
 ### QA-001 — Static analysis and formatting
 
-Use Ruff for formatting, linting and import sorting; pytest for testing; pytest-cov for coverage; and mypy for type checking when configured. Keep tool settings in `pyproject.toml`. Proposed baseline: Python 3.11+, Ruff line length 88, lint rules E4/E7/E9/F/I/N/B/UP, with narrow documented exceptions for conventional mathematical notation if required. Pin or constrain tool versions in the development environment. Do not enable conflicting docstring lint rules for Doxygen syntax.
+Use Ruff for formatting, linting and import sorting; pytest for testing; pytest-cov for coverage; and mypy for type checking when configured. Keep tool settings in `pyproject.toml`. Configured baseline: Python 3.11+, Ruff line length 88, lint rules E4/E7/E9/F/I/N/B/UP, with narrow documented exceptions for conventional mathematical notation if required. Pin or constrain tool versions in the development environment. Do not enable conflicting docstring lint rules for Doxygen syntax.
 
 Non-compliant: suppress lint errors globally or format unrelated files during a small fix.
 
-Compliant: format changed files, then run configured checks. Proposed commands after setup:
+Compliant: format changed files, then run configured checks. Use the following commands in the development environment.
 
 ```bash
 python -m ruff check .
 python -m ruff format --check .
 python -m pytest -q
 python -m pytest --cov=robot_localization.algorithms --cov-report=term-missing --cov-fail-under=90
-python -m mypy src/robot_localization
+python -m mypy src tests main.py
 ```
 
-Coverage and type-check commands apply after the relevant package and tools exist. Do not claim checks passed unless executed. Report missing dependencies or unavailable checks explicitly.
+Do not claim checks passed unless executed. Report missing dependencies or unavailable checks explicitly.
 
 ### QA-002 — Code Review Rules
 
